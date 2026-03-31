@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd plist for Mattermost WebSocket Yapper (macOS)
+
+  Installation:
+    # Edit the paths below to match your environment, then:
+    cp com.yapper.mattermost.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.yapper.mattermost.plist
+
+  To start / stop manually:
+    launchctl start  com.yapper.mattermost
+    launchctl stop   com.yapper.mattermost
+    launchctl unload ~/Library/LaunchAgents/com.yapper.mattermost.plist
+
+  Logs are written to yapper.log in the script directory.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.yapper.mattermost</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Adjust to your Python interpreter path (use `which python3`): -->
+        <string>/usr/bin/python3</string>
+        <!-- Adjust to your absolute script path: -->
+        <string>/Users/YOUR_USERNAME/mattermost-websocket-yapper/yapper.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <!-- Adjust to the directory containing yapper.py and .env: -->
+    <string>/Users/YOUR_USERNAME/mattermost-websocket-yapper</string>
+
+    <!-- Restart automatically if the process exits -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Start after login -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR_USERNAME/mattermost-websocket-yapper/yapper.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR_USERNAME/mattermost-websocket-yapper/yapper.log</string>
+</dict>
+</plist>

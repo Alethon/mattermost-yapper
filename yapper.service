@@ -1,0 +1,30 @@
+# systemd user service for Mattermost WebSocket Yapper
+#
+# Installation (Linux):
+#   mkdir -p ~/.config/systemd/user
+#   cp yapper.service ~/.config/systemd/user/
+#   # Edit the ExecStart path to match your actual Python and script paths:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now yapper
+#
+# Logs:
+#   journalctl --user -u yapper -f
+#   # Also written to yapper.log in the script directory
+
+[Unit]
+Description=Mattermost WebSocket Yapper (keep-online service)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust these paths to match your environment:
+ExecStart=/usr/bin/python3 /home/%u/mattermost-websocket-yapper/yapper.py
+WorkingDirectory=/home/%u/mattermost-websocket-yapper
+Restart=on-failure
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,25 @@
+# Credentials — never commit these
+.env
+
+# Runtime files
+yapper.pid
+yapper.log
+yapper.log.*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# CLAUDE
+CLAUDE.*
+
+# VS Code
+.vscode
